@@ -165,19 +165,6 @@ VOLUME /var/www/localhost/htdocs/static/img/emoji-custom
 ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["supervisord", "-n", "-c", "/etc/supervisord.conf"]
 
-FROM base AS humhub_phponly
-
-LABEL variant="phponly"
-
-RUN apk add --no-cache fcgi
-
-COPY phponly/ /
-
-ADD https://raw.githubusercontent.com/renatomefi/php-fpm-healthcheck/master/php-fpm-healthcheck /usr/local/bin/php-fpm-healthcheck
-RUN chmod +x /usr/local/bin/php-fpm-healthcheck
-
-EXPOSE 9000
-
 FROM docker.io/library/nginx:1.31.11-alpine AS humhub_nginx
 
 LABEL variant="nginx"
