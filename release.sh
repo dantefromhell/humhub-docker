@@ -4,7 +4,7 @@ set -eo pipefail
 
 src_image_base="ghcr.io/mriedmann/humhub"
 dst_image="${1:-docker.io/mriedmann/humhub}"
-variants=("allinone" "nginx" "phponly")
+variants=("allinone" "nginx")
 
 function publish_image() {
     src_version="$1"
