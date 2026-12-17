@@ -174,9 +174,7 @@ RUN apk add --no-cache fcgi
 COPY phponly/ /
 
 ADD https://raw.githubusercontent.com/renatomefi/php-fpm-healthcheck/master/php-fpm-healthcheck /usr/local/bin/php-fpm-healthcheck
-RUN chmod +x /usr/local/bin/php-fpm-healthcheck \
- && addgroup -g 101 -S nginx \
- && adduser --uid 100 -g 101 -S nginx
+RUN chmod +x /usr/local/bin/php-fpm-healthcheck
 
 EXPOSE 9000
 
