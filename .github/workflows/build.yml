@@ -150,7 +150,6 @@ jobs:
         if: ${{ always() }}
         run: docker logs humhub-docker-humhub-1
 
-
   push_ghcr:
     needs: ["test_aio"]
     runs-on: ubuntu-latest
