@@ -69,7 +69,7 @@ ARG RUNTIME_DEPS="\
     tzdata \
     "
 
-FROM composer:2.11.3 AS builder-composer
+FROM composer:2.11.4 AS builder-composer
 
 FROM docker.io/library/alpine:3.25.0 AS builder
 
